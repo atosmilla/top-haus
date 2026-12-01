@@ -3,298 +3,102 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Top Haus · Pizzaria e Restaurante em Balneário Piçarras</title>
-<meta name="description" content="Rodízio de pizzas salgadas e doces, massas, chopes e sorvetes no Centro de Balneário Piçarras (SC). Av. Nereu Ramos, 299. WhatsApp (47) 3347-0054.">
-<!-- Versão prévia: tirar a linha abaixo quando o cliente aprovar o site -->
+<title>Top Haus · Pizzarias, supermercado e delivery em Piçarras e Navegantes</title>
+<meta name="description" content="A rede Top Haus: pizzaria e restaurante em Balneário Piçarras e, em Navegantes, restaurante, supermercado e delivery de pizza.">
+<!-- Versão prévia: tirar a linha abaixo (em gerar.py) quando o cliente aprovar o site -->
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#16171a">
-<meta property="og:title" content="Top Haus · Balneário Piçarras">
-<meta property="og:description" content="Rodízio de pizzas, massas, chopes e sorvetes no Centro de Piçarras.">
+<meta property="og:title" content="Top Haus · Pizzarias, supermercado e delivery em Piçarras e Navegantes">
+<meta property="og:description" content="A rede Top Haus: pizzaria e restaurante em Balneário Piçarras e, em Navegantes, restaurante, supermercado e delivery de pizza.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://atosmilla.github.io/top-haus/img/buffet.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2316171a'/%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-size='24' font-weight='bold' text-anchor='middle' fill='%23fff'%3Eth%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=Yellowtail&display=swap" rel="stylesheet">
-<style>
-:root{
-  --carvao:#16171a;   /* fachada preta e parede de pedra */
-  --carvao-2:#222429;
-  --cobre:#b4603a;    /* bloco da fachada */
-  --cobre-esc:#8f4526;
-  --brasa:#f08a3c;    /* luz do balcão */
-  --molho:#a81f1f;    /* travessas do buffet */
-  --creme:#f6f1ea;
-  --linha:#ddd3c6;
-  --tinta:#201b18;
-  --suave:#655a52;
-  --display:"Bricolage Grotesque",system-ui,sans-serif;
-  --script:"Yellowtail",cursive;
-  --body:"Figtree",system-ui,sans-serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--creme);color:var(--tinta);font:500 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
-img,svg{display:block;max-width:100%}
-img{height:auto}
-a{color:inherit}
-h1,h2,h3,p,figure,ul{margin:0}
-ul{padding:0;list-style:none}
-h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.05;text-wrap:balance}
-h1{font-size:clamp(44px,6vw,82px);letter-spacing:-.025em}
-h2{font-size:clamp(32px,4.2vw,52px);letter-spacing:-.02em}
-h3{font-size:23px;font-weight:600}
-section{scroll-margin-top:76px}
-.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
-.bloco{padding:clamp(64px,8vw,112px) 0}
-.sub{margin-top:14px;max-width:56ch;color:var(--suave)}
-:focus-visible{outline:3px solid var(--brasa);outline-offset:3px}
-.pular{position:absolute;left:-999px;top:8px;background:#fff;color:var(--tinta);padding:10px 16px;z-index:99}
-.pular:focus{left:8px}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 24px;border:2px solid var(--cobre-esc);border-radius:999px;background:var(--cobre-esc);color:#fff;font:700 16px/1.2 var(--body);text-decoration:none;cursor:pointer;transition:background .15s,color .15s,border-color .15s,transform .15s}
-.btn:hover{background:#753519;border-color:#753519}
-.btn:active{transform:translateY(2px)}
-.btn svg{width:20px;height:20px;flex:none}
-.btn.brasa{background:var(--brasa);border-color:var(--brasa);color:var(--carvao)}
-.btn.brasa:hover{background:#ffa05c;border-color:#ffa05c}
-.btn.vazado{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
-.btn.vazado:hover{background:#fff;border-color:#fff;color:var(--carvao)}
-.btn.linha{background:transparent;color:var(--cobre-esc)}
-.btn.linha:hover{background:var(--cobre-esc);color:#fff}
-.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-
-/* logo redonda, como o letreiro da fachada */
-.selo{display:grid;place-content:center;width:56px;height:56px;flex:none;border-radius:50%;background:#0c0d0f;box-shadow:inset 0 0 0 3px #0c0d0f,inset 0 0 0 4.500px #fff;color:#fff;text-align:center;line-height:.8}
-.selo i{font:400 16px/.9 var(--script);border-bottom:1.500px solid #fff;margin:0 3px;padding-bottom:1px}
-.selo b{font:800 18px/1 var(--display);letter-spacing:-.03em}
-
-/* topo */
-header{position:sticky;top:0;z-index:40;background:var(--carvao);color:#fff;border-bottom:1px solid #2e3036}
-header .wrap{display:flex;align-items:center;gap:26px;min-height:76px}
-.marca{display:flex;align-items:center;gap:12px;margin-right:auto;text-decoration:none;line-height:1.25}
-.marca>span:last-child{font-size:13.500px;font-weight:600;color:#c9c2bb}
-.marca>span:last-child b{display:block;font-size:17px;color:#fff}
-nav{display:flex;gap:24px}
-nav a{padding:8px 0;border-bottom:2px solid transparent;font-size:15.500px;font-weight:600;text-decoration:none}
-nav a:hover{border-color:var(--brasa)}
-header .btn{min-height:44px;padding:8px 18px;font-size:15px}
-
-/* capa */
-.capa{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);padding-left:max(20px,calc((100% - 1180px)/2));background:var(--carvao);color:#fff}
-.capa .texto{align-self:center;padding:clamp(48px,6vw,96px) clamp(28px,4.500vw,72px) clamp(48px,6vw,96px) 0}
-.capa h1 span{display:block;margin-top:.1em;font:400 .9em/1.15 var(--script);letter-spacing:0;color:var(--brasa)}
-.capa .lead{margin-top:24px;max-width:42ch;font-size:19px;color:#ded8d2}
-.capa figure{position:relative;min-height:min(700px,82vh)}
-.capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 62%}
-.estado{display:flex;align-items:center;gap:12px;margin-top:28px;font-size:15.500px;font-weight:600}
-.estado i{width:11px;height:11px;flex:none;border-radius:50%;background:#9a938c}
-.estado.aberto i{background:#7fdc8f;box-shadow:0 0 0 4px rgba(127,220,143,.22)}
-.avalia{margin-top:8px;padding-left:23px;font-size:15px;color:#c9c2bb}
-.avalia b{color:var(--brasa)}
-
-/* rodízio */
-.vitrine{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-auto-rows:minmax(0,auto);gap:18px;margin-top:44px}
-.vitrine figure{display:flex;flex-direction:column}
-.vitrine img{width:100%;height:340px;object-fit:cover;border-radius:18px}
-.vitrine .alta{grid-row:span 2}
-.vitrine .alta img{flex:1;height:100%;min-height:340px}
-.vitrine .larga{grid-column:span 2}
-.vitrine .larga img{object-position:50% 85%}
-.vitrine figcaption{padding-top:12px;font-size:15.500px;color:var(--suave)}
-.vitrine figcaption b{display:block;font:600 21px/1.2 var(--display);color:var(--tinta)}
-
-/* horários */
-.horas{background:var(--cobre-esc);color:#fff}
-.horas .sub{color:#ffe0d0}
-.turnos{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
-.turno{padding:clamp(24px,3.500vw,40px);border-radius:22px;background:var(--creme);color:var(--tinta)}
-.turno h3{font-size:34px;font-weight:800}
-.turno p{margin-top:8px;color:var(--suave)}
-.turno dl{margin:24px 0 0}
-.turno dl div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 18px;padding:13px 0;border-top:1px solid var(--linha)}
-.turno dt{font-weight:600}
-.turno dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
-.turno.agora{box-shadow:0 0 0 5px var(--brasa)}
-.fechado-seg{margin-top:22px;font-weight:600;color:#ffe0d0}
-
-/* salão */
-.salao .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,6vw,88px);align-items:center}
-.salao img{width:100%;height:clamp(420px,52vw,640px);object-fit:cover;object-position:50% 70%;border-radius:22px}
-.lista{margin-top:30px}
-.lista li{padding:14px 0;border-top:1px solid var(--linha)}
-.lista b{display:block}
-.lista span{font-size:15.500px;color:var(--suave)}
-
-/* mensagem pronta */
-.turma{background:var(--carvao);color:#fff}
-.turma .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,80px);align-items:center}
-.turma .sub{color:#c9c2bb}
-form{padding:clamp(24px,3.500vw,44px);border-radius:22px;background:#fff;color:var(--tinta)}
-fieldset{margin:0 0 22px;padding:0;border:0;min-width:0}
-legend,.rotulo{display:block;margin-bottom:10px;padding:0;font-size:15.500px;font-weight:700}
-.opcoes{display:flex;flex-wrap:wrap;gap:8px}
-.opcoes label{position:relative;cursor:pointer}
-.opcoes input{position:absolute;inset:0;opacity:0}
-.opcoes span{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:1.500px solid #cfc5b7;border-radius:999px;font-size:15.500px;font-weight:600}
-.opcoes input:checked+span{background:var(--cobre-esc);border-color:var(--cobre-esc);color:#fff}
-.opcoes input:focus-visible+span{outline:3px solid var(--brasa);outline-offset:2px}
-.dupla{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-input[type=date],input[type=number]{display:block;width:100%;min-height:50px;margin-bottom:22px;padding:12px 14px;border:1.500px solid #cfc5b7;border-radius:12px;background:#fff;color:var(--tinta);font:500 16px var(--body)}
-form .btn{width:100%}
-.miudo{margin-top:12px;font-size:14.500px;color:var(--suave)}
-
-/* onde */
-.visita{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px;margin-top:40px}
-.fachada img{width:100%;height:100%;min-height:360px;max-height:560px;object-fit:cover;object-position:50% 40%;border-radius:22px}
-.mapa{position:relative;min-height:360px;overflow:hidden;border-radius:22px;background:var(--linha)}
-.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.dados{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px;margin-top:34px}
-.dados h3{margin-bottom:6px;font-size:21px}
-address{font-style:normal}
-.dados p,address{color:#4f443b}
-.dados a.forte{display:inline-block;padding:4px 0;font:800 clamp(21px,2.200vw,27px)/1.3 var(--display);color:var(--cobre-esc);text-decoration:none;overflow-wrap:anywhere}
-.dados a.forte:hover{text-decoration:underline}
-
-footer{padding:52px 0 44px;background:var(--carvao);color:#c9c2bb;font-size:15.500px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
-footer .selo{width:88px;height:88px;margin-bottom:18px}
-footer .selo i{font-size:25px}
-footer .selo b{font-size:29px}
-footer .previa{max-width:42ch;font-size:14px}
-.barra{display:none}
-
-@media (max-width:960px){
-  nav,header .btn{display:none}
-  .capa{grid-template-columns:1fr;padding-left:0}
-  .capa .texto{padding:44px 20px 48px}
-  .capa figure{min-height:0;order:-1;aspect-ratio:4/3.200}
-  .capa img{object-position:60% 68%}
-  .vitrine{grid-template-columns:1fr 1fr}
-  .vitrine .alta{grid-row:auto;grid-column:span 2}
-  .vitrine .alta img{height:420px;flex:none}
-  .turnos,.salao .wrap,.turma .wrap,.visita{grid-template-columns:1fr}
-  .fachada img{height:420px}
-  .dados{grid-template-columns:1fr 1fr}
-  .barra{display:grid;grid-template-columns:1.300fr 1fr;gap:8px;position:fixed;inset:auto 0 0;z-index:50;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--carvao);border-top:1px solid #2e3036}
-  .barra .btn{min-height:48px;padding:8px 10px}
-  body{padding-bottom:76px}
-}
-@media (max-width:560px){
-  .acoes .btn{flex:1 1 100%}
-  .vitrine{grid-template-columns:1fr}
-  .vitrine .alta,.vitrine .larga{grid-column:auto}
-  .vitrine img,.vitrine .alta img{height:300px;min-height:0}
-  .dupla,.dados{grid-template-columns:1fr}
-  .dupla{gap:0}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *{transition:none!important}
-}
-</style>
+<link rel="stylesheet" href="estilo.css?v=3">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.7-5A9 9 0 1 1 8 19.300z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500.8 0 1.300-.9 1.300-1.500l-2.100-1-1 1c-1.300-.6-2.600-1.900-3.200-3.200l1-1-1-2.100c-.6 0-1.500.5-1.500 1.300z"/></symbol>
-  <symbol id="insta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.500 6.500h.01"/></symbol>
-  <symbol id="rota" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.700-7-11a7 7 0 0 1 14 0c0 5.300-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/></symbol>
+  <symbol id="zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.7-5A9 9 0 1 1 8 19.3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5.8 0 1.3-.9 1.3-1.5l-2.1-1-1 1c-1.3-.6-2.6-1.9-3.2-3.2l1-1-1-2.1c-.6 0-1.5.5-1.5 1.3z"/></symbol>
+  <symbol id="insta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="rota" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.7-7-11a7 7 0 0 1 14 0c0 5.3-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="fone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
 </svg>
-
 <header>
   <div class="wrap">
-    <a class="marca" href="#conteudo"><span class="selo" aria-hidden="true"><i>top</i><b>haus</b></span><span><b>Top Haus</b>Balneário Piçarras</span></a>
-    <nav aria-label="Seções">
-      <a href="#rodizio">Rodízio</a>
-      <a href="#horarios">Horários</a>
-      <a href="#salao">O salão</a>
-      <a href="#onde">Onde estamos</a>
-    </nav>
-    <a class="btn vazado" href="https://www.instagram.com/tophaus.picarras/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#insta"/></svg>Instagram</a>
-    <a class="btn brasa" href="https://wa.me/554733470054?text=Oi!%20Vim%20pelo%20site%20da%20Top%20Haus." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#zap"/></svg>(47) 3347-0054</a>
+    <a class="marca" href="index.html"><span class="selo" aria-hidden="true"><i>top</i><b>haus</b></span><span><b>Top Haus</b>Piçarras e Navegantes</span></a>
+    <nav aria-label="Unidades"><a href="index.html" aria-current="page">Início</a><a href="picarras.html">Piçarras</a><a href="navegantes.html">Navegantes</a><a href="supermercado.html">Supermercado</a><a href="food-express.html">Food Express</a></nav>
+    <a class="btn brasa" href="#unidades"><svg aria-hidden="true"><use href="#rota"/></svg>Escolher unidade</a>
   </div>
 </header>
 
 <main id="conteudo">
-
 <section class="capa">
   <div class="texto">
-    <h1>Rodízio de pizzas <span>do salgado ao doce</span></h1>
-    <p class="lead">Pizzas, massas, chopes e sorvetes em um espaço aconchegante e familiar, no Centro de Balneário Piçarras.</p>
-    <p class="estado" id="estado"><i aria-hidden="true"></i><span>Terça a domingo, almoço e jantar</span></p>
-    <p class="avalia"><b>4,6 ★</b> no Google, com mais de 4 mil avaliações</p>
-    <div class="acoes">
-      <a class="btn brasa" href="https://wa.me/554733470054?text=Oi!%20Vim%20pelo%20site%20da%20Top%20Haus." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#zap"/></svg>Chamar no WhatsApp</a>
-      <a class="btn vazado" href="https://www.instagram.com/tophaus.picarras/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#insta"/></svg>@tophaus.picarras</a>
-    </div>
+    <h1>Quatro casas <span>uma só Top Haus</span></h1>
+    <p class="lead">Rodízio de pizzas, supermercado e delivery em Balneário Piçarras e Navegantes.</p>
+    <div class="acoes"><a class="btn brasa" href="#unidades"><svg aria-hidden="true"><use href="#rota"/></svg>Escolher unidade</a></div>
   </div>
-  <figure><img src="img/pizza-doce.jpg" width="1100" height="1650" fetchpriority="high" alt="Pizza doce de chocolate com morangos fatiados e borda tostada"></figure>
+  <figure><img src="img/pizza-doce.jpg" fetchpriority="high" style="object-position:60% 62%" alt="Pizza doce de chocolate com morangos fatiados e borda tostada"></figure>
+</section>
+<section class="bloco" id="unidades">
+  <div class="wrap">
+    <h2>Qual Top Haus você procura?</h2>
+    <p class="sub">Cada casa tem endereço, telefone e horário próprios.</p>
+    <p class="cidade">Balneário Piçarras</p>
+    <div class="unidades"><article class="unidade destaque">
+  <a href="picarras.html" tabindex="-1" aria-hidden="true"><img src="img/salao.jpg" loading="lazy" alt=""></a>
+  <div>
+    <h3>Pizzaria e Restaurante</h3>
+    <p>Rodízio de pizzas, massas, chopes e sorvetes no Centro.</p>
+    <p>Av. Nereu Ramos, 299, Centro<br>(47) 3347-0054</p>
+    <p class="estado" data-horario="{&quot;0&quot;:[[660,900],[1110,1380]],&quot;1&quot;:[],&quot;2&quot;:[[660,870],[1110,1380]],&quot;3&quot;:[[660,870],[1110,1380]],&quot;4&quot;:[[660,870],[1110,1380]],&quot;5&quot;:[[660,870],[1110,1380]],&quot;6&quot;:[[660,900],[1110,1380]]}"><i aria-hidden="true"></i><span>Confira o horário</span></p>
+    <div class="acoes"><a class="btn" href="picarras.html">Ver unidade</a><a class="btn linha" href="https://wa.me/554733470054?text=Oi!%20Vim%20pelo%20site%20da%20Top%20Haus." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#zap"/></svg>WhatsApp</a><a class="btn linha" href="https://www.instagram.com/tophaus.picarras/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#insta"/></svg>Instagram</a></div>
+  </div>
+</article></div>
+    <p class="cidade">Navegantes, no Gravatá</p>
+    <div class="unidades"><article class="unidade">
+  <a href="navegantes.html" tabindex="-1" aria-hidden="true"><img src="img/nav-fachada.jpg" loading="lazy" alt=""></a>
+  <div>
+    <h3>Restaurante Navegantes</h3>
+    <p>Rodízio, buffet, sushi e massas no Gravatá.</p>
+    <p>Av. Pref. José Juvenal Mafra, 7155, Gravatá<br>(47) 3342-5114</p>
+    <p class="estado" data-horario="{&quot;0&quot;:[[660,900],[1110,1380]],&quot;1&quot;:[[660,870]],&quot;2&quot;:[[660,870],[1110,1380]],&quot;3&quot;:[[660,870],[1110,1380]],&quot;4&quot;:[[660,870],[1110,1380]],&quot;5&quot;:[[660,870],[1110,1380]],&quot;6&quot;:[[660,900],[1110,1380]]}"><i aria-hidden="true"></i><span>Confira o horário</span></p>
+    <div class="acoes"><a class="btn" href="navegantes.html">Ver unidade</a><a class="btn linha" href="https://wa.me/554733425114?text=Oi!%20Vim%20pelo%20site%20da%20Top%20Haus." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#zap"/></svg>WhatsApp</a><a class="btn linha" href="https://www.instagram.com/tophausnavegantes/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#insta"/></svg>Instagram</a></div>
+  </div>
+</article><article class="unidade">
+  <a href="supermercado.html" tabindex="-1" aria-hidden="true"><img src="img/super-hortifruti.jpg" loading="lazy" alt=""></a>
+  <div>
+    <h3>Supermercado</h3>
+    <p>Hortifruti, padaria e açougue, todos os dias.</p>
+    <p>Av. Pref. José Juvenal Mafra, 7155, Gravatá<br>(47) 3342-5114</p>
+    <p class="estado" data-horario="{&quot;0&quot;:[[420,1380]],&quot;1&quot;:[[420,1380]],&quot;2&quot;:[[420,1380]],&quot;3&quot;:[[420,1380]],&quot;4&quot;:[[420,1380]],&quot;5&quot;:[[420,1380]],&quot;6&quot;:[[420,1380]]}"><i aria-hidden="true"></i><span>Confira o horário</span></p>
+    <div class="acoes"><a class="btn" href="supermercado.html">Ver unidade</a><a class="btn linha" href="tel:+554733425114"><svg aria-hidden="true"><use href="#fone"/></svg>Ligar</a><a class="btn linha" href="https://www.google.com/maps/dir/?api=1&amp;destination=-26.8371953,-48.631472" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#rota"/></svg>Rotas</a></div>
+  </div>
+</article><article class="unidade">
+  <a href="food-express.html" tabindex="-1" aria-hidden="true"><img src="img/express-fachada.jpg" loading="lazy" alt=""></a>
+  <div>
+    <h3>Food Express</h3>
+    <p>Pizza para pedir em casa, retirar ou comer no local.</p>
+    <p>Av. Pref. José Juvenal Mafra, 7173, sala B, Gravatá<br>(47) 3345-0162</p>
+    <p class="estado" data-horario="{&quot;0&quot;:[[1080,1440]],&quot;1&quot;:[[1080,1440]],&quot;2&quot;:[],&quot;3&quot;:[[1080,1440]],&quot;4&quot;:[[1080,1440]],&quot;5&quot;:[[1080,1440]],&quot;6&quot;:[[1080,1440]]}"><i aria-hidden="true"></i><span>Confira o horário</span></p>
+    <div class="acoes"><a class="btn" href="food-express.html">Ver unidade</a><a class="btn linha" href="tel:+554733450162"><svg aria-hidden="true"><use href="#fone"/></svg>Ligar</a><a class="btn linha" href="https://www.google.com/maps/dir/?api=1&amp;destination=-26.8365735,-48.6308414" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#rota"/></svg>Rotas</a></div>
+  </div>
+</article></div>
+  </div>
 </section>
 
-<section class="bloco" id="rodizio">
+<section class="bloco horas">
   <div class="wrap">
-    <h2>Muito além da pizza</h2>
-    <p class="sub">Um pouco do que passa pela mesa e pelo buffet da casa. As opções podem mudar conforme o dia e o horário.</p>
+    <h2>O sabor da casa</h2>
+    <p class="sub">Um pouco do que aparece nas mesas e no delivery. As opções mudam conforme a unidade, o dia e o horário.</p>
     <div class="vitrine">
-      <figure class="alta">
-        <img src="img/buffet.jpg" width="1170" height="1179" loading="lazy" alt="Buffet quente da Top Haus com massas, molhos e gratinados em travessas vermelhas">
-        <figcaption><b>Buffet e massas</b>Massas, molhos e gratinados servidos quentes.</figcaption>
-      </figure>
-      <figure class="larga">
-        <img src="img/pizza.jpg" width="1200" height="676" loading="lazy" alt="Fatia de pizza salgada no prato, com queijo e cheiro-verde">
-        <figcaption><b>Pizzas salgadas</b>Os sabores tradicionais, no ritmo do rodízio.</figcaption>
-      </figure>
-      <figure>
-        <img src="img/sushi.jpg" width="768" height="1024" loading="lazy" alt="Bandejas de sushi com niguiris de salmão e uramakis">
-        <figcaption><b>Sushi</b>Niguiris de salmão, uramakis e outros enrolados.</figcaption>
-      </figure>
-      <figure>
-        <img src="img/hot-doce.jpg" width="900" height="1200" loading="lazy" alt="Prato com enrolados empanados com coberturas salgadas e de chocolate">
-        <figcaption><b>Empanados</b>Com coberturas salgadas e também doces.</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section class="bloco horas" id="horarios">
-  <div class="wrap">
-    <h2>Quando a gente abre</h2>
-    <p class="sub">Almoço e jantar de terça a domingo.</p>
-    <div class="turnos">
-      <article class="turno" id="almoco">
-        <h3>Almoço</h3>
-        <p>Para a pausa do meio-dia ou o almoço de fim de semana em família.</p>
-        <dl>
-          <div><dt>Terça a sexta</dt><dd>11h às 14h30</dd></div>
-          <div><dt>Sábado e domingo</dt><dd>11h às 15h</dd></div>
-        </dl>
-      </article>
-      <article class="turno" id="jantar">
-        <h3>Jantar</h3>
-        <p>A noite do rodízio, para vir com calma e com a turma.</p>
-        <dl>
-          <div><dt>Terça a domingo</dt><dd>18h30 às 23h</dd></div>
-        </dl>
-      </article>
-    </div>
-    <p class="fechado-seg">Segunda-feira: fechado. Em feriados, confirme pelo WhatsApp.</p>
-  </div>
-</section>
-
-<section class="bloco salao" id="salao">
-  <div class="wrap">
-    <img src="img/salao.jpg" width="1100" height="1467" loading="lazy" alt="Salão amplo da Top Haus, com mesas de madeira, luminárias e o letreiro redondo ao fundo">
-    <div>
-      <h2>Salão grande, com cara de casa</h2>
-      <p class="sub">Haus quer dizer casa em alemão. Aqui tem espaço para o jantar a dois, para a família e para a mesa comprida.</p>
-      <ul class="lista">
-        <li><b>Entrada acessível</b><span>Para pessoas em cadeira de rodas</span></li>
-        <li><b>Banheiro acessível</b><span>Adaptado para cadeira de rodas</span></li>
-        <li><b>Assentos acessíveis</b><span>Mesas que recebem cadeira de rodas</span></li>
-        <li><b>Chope e sorvete</b><span>Para abrir e para fechar a noite</span></li>
-      </ul>
+      <figure><img src="img/buffet.jpg" loading="lazy" alt="Buffet quente com massas e molhos em travessas vermelhas"><figcaption><b>Buffet e massas</b>Servidos quentes.</figcaption></figure>
+      <figure><img src="img/nav-sushi.jpg" loading="lazy" alt="Bandejas de sushi com coberturas coloridas"><figcaption><b>Sushi</b>No buffet dos restaurantes.</figcaption></figure>
+      <figure><img src="img/express-pizzas.jpg" loading="lazy" alt="Pizza salgada meio a meio e pizza de chocolate sobre a mesa"><figcaption><b>Pizzas</b>Salgadas e doces.</figcaption></figure>
+      <figure><img src="img/super-padaria.jpg" loading="lazy" alt="Tortas assadas e pães de queijo na vitrine do supermercado"><figcaption><b>Padaria</b>No supermercado.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -303,25 +107,15 @@ footer .previa{max-width:42ch;font-size:14px}
   <div class="wrap">
     <div>
       <h2>Vai vir com a turma?</h2>
-      <p class="sub">Aniversário, confraternização ou família reunida: preencha e a mensagem já sai pronta para o WhatsApp da Top Haus.</p>
+      <p class="sub">Aniversário, confraternização ou família reunida: preencha e a mensagem já sai pronta para o WhatsApp do restaurante.</p>
     </div>
     <form id="pedido">
-      <fieldset>
-        <legend>Qual a ocasião?</legend>
-        <div class="opcoes">
-          <label><input type="radio" name="ocasiao" value="um aniversário" checked><span>Aniversário</span></label>
-          <label><input type="radio" name="ocasiao" value="uma confraternização"><span>Confraternização</span></label>
-          <label><input type="radio" name="ocasiao" value="um encontro de família"><span>Família</span></label>
-          <label><input type="radio" name="ocasiao" value="um jantar em grupo"><span>Outro</span></label>
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend>Almoço ou jantar?</legend>
-        <div class="opcoes">
-          <label><input type="radio" name="turno" value="jantar" checked><span>Jantar</span></label>
-          <label><input type="radio" name="turno" value="almoço"><span>Almoço</span></label>
-        </div>
-      </fieldset>
+      <fieldset><legend>Em qual cidade?</legend><div class="opcoes"><label><input type="radio" name="unidade" value="picarras" checked><span>Piçarras</span></label><label><input type="radio" name="unidade" value="navegantes"><span>Navegantes</span></label></div></fieldset>
+      <fieldset><legend>Qual a ocasião?</legend><div class="opcoes"><label><input type="radio" name="ocasiao" value="um aniversário" checked><span>Aniversário</span></label><label><input type="radio" name="ocasiao" value="uma confraternização"><span>Confraternização</span></label><label><input type="radio" name="ocasiao" value="um encontro de família"><span>Família</span></label><label><input type="radio" name="ocasiao" value="um jantar em grupo"><span>Outro</span></label></div></fieldset>
+      <fieldset><legend>Almoço ou jantar?</legend><div class="opcoes">
+        <label><input type="radio" name="turno" value="jantar" checked><span>Jantar</span></label>
+        <label><input type="radio" name="turno" value="almoço"><span>Almoço</span></label>
+      </div></fieldset>
       <div class="dupla">
         <label><span class="rotulo">Dia</span><input type="date" id="dia"></label>
         <label><span class="rotulo">Quantas pessoas</span><input type="number" id="pessoas" min="2" max="300" value="10" inputmode="numeric"></label>
@@ -331,98 +125,16 @@ footer .previa{max-width:42ch;font-size:14px}
     </form>
   </div>
 </section>
-
-<section class="bloco" id="onde">
-  <div class="wrap">
-    <h2>Av. Nereu Ramos, 299</h2>
-    <p class="sub">No Centro de Balneário Piçarras. Procure o letreiro redondo no bloco cor de cobre.</p>
-    <div class="visita">
-      <figure class="fachada"><img src="img/fachada.jpg" width="1000" height="1273" loading="lazy" alt="Ilustração da fachada da Top Haus à noite, com o letreiro redondo e as escadas da entrada"></figure>
-      <div class="mapa"><iframe title="Mapa da Top Haus" loading="lazy" src="https://maps.google.com/maps?q=-26.7697051,-48.6678076&amp;z=17&amp;hl=pt-BR&amp;output=embed"></iframe></div>
-    </div>
-    <div class="dados">
-      <div>
-        <h3>Endereço</h3>
-        <address>Av. Nereu Ramos, 299, Centro<br>Balneário Piçarras, SC, 88380-000</address>
-        <div class="acoes"><a class="btn linha" href="https://www.google.com/maps/dir/?api=1&amp;destination=-26.7697051,-48.6678076" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#rota"/></svg>Como chegar</a></div>
-      </div>
-      <div>
-        <h3>Telefone e WhatsApp</h3>
-        <a class="forte" href="tel:+554733470054">(47) 3347-0054</a>
-        <p>Ligue ou chame no WhatsApp.</p>
-      </div>
-      <div>
-        <h3>Instagram</h3>
-        <a class="forte" href="https://www.instagram.com/tophaus.picarras/" target="_blank" rel="noopener">@tophaus.picarras</a>
-        <p>Programação e promoções da casa.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 </main>
 
 <footer>
   <div class="wrap">
-    <div>
-      <span class="selo" aria-hidden="true"><i>top</i><b>haus</b></span>
-      <p>Pizzaria e restaurante · Balneário Piçarras, SC<br>(47) 3347-0054 · @tophaus.picarras</p>
-    </div>
-    <p class="previa">Site de demonstração, ainda não aprovado pelo estabelecimento. Fotos do perfil no Google Maps.</p>
+    <div class="grade"><span class="selo" aria-hidden="true"><i>top</i><b>haus</b></span><p><b class="nome"><a href="picarras.html">Piçarras</a></b>Av. Nereu Ramos, 299<br>Balneário Piçarras<br><a href="tel:+554733470054">(47) 3347-0054</a><br><a href="https://www.instagram.com/tophaus.picarras/" target="_blank" rel="noopener">@tophaus.picarras</a></p><p><b class="nome"><a href="navegantes.html">Restaurante Navegantes</a></b>Av. Pref. José Juvenal Mafra, 7155<br>Navegantes<br><a href="tel:+554733425114">(47) 3342-5114</a><br><a href="https://www.instagram.com/tophausnavegantes/" target="_blank" rel="noopener">@tophausnavegantes</a></p><p><b class="nome"><a href="supermercado.html">Supermercado</a></b>Av. Pref. José Juvenal Mafra, 7155<br>Navegantes<br><a href="tel:+554733425114">(47) 3342-5114</a></p><p><b class="nome"><a href="food-express.html">Food Express</a></b>Av. Pref. José Juvenal Mafra, 7173, sala B<br>Navegantes<br><a href="tel:+554733450162">(47) 3345-0162</a></p></div>
+    <p class="previa">Site de demonstração, ainda não aprovado pela Top Haus. Fotos dos perfis no Google Maps.</p>
   </div>
 </footer>
 
-<div class="barra">
-  <a class="btn brasa" href="https://wa.me/554733470054?text=Oi!%20Vim%20pelo%20site%20da%20Top%20Haus." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#zap"/></svg>WhatsApp</a>
-  <a class="btn vazado" href="https://www.instagram.com/tophaus.picarras/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#insta"/></svg>Instagram</a>
-</div>
-
-<script>
-(function(){
-  // Aberto ou fechado, no horário de Santa Catarina. Dias: 0 = domingo, 1 = segunda.
-  var p={};
-  new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
-    .formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
-  var dia=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday);
-  var agora=+p.hour*60+ +p.minute;
-  var fimAlmoco=(dia===0||dia===6)?900:870;
-  var turnos=dia===1?[]:[['almoco',660,fimAlmoco],['jantar',1110,1380]];
-  function hora(m){return Math.floor(m/60)+'h'+(m%60?('0'+m%60).slice(-2):'')}
-  var texto='', aberto=false;
-  turnos.forEach(function(t){
-    if(!aberto&&agora>=t[1]&&agora<t[2]){
-      aberto=true;texto='Aberto agora, até '+hora(t[2]);
-      document.getElementById(t[0]).classList.add('agora');
-    }
-  });
-  if(!aberto){
-    var prox=turnos.filter(function(t){return agora<t[1]})[0];
-    if(prox) texto='Fechado agora, abre hoje às '+hora(prox[1]);
-    else texto=(dia===0||dia===1)?'Fechado agora, abre terça às 11h':'Fechado agora, abre amanhã às 11h';
-  }
-  var el=document.getElementById('estado');
-  el.querySelector('span').textContent=texto;
-  el.classList.toggle('aberto',aberto);
-
-  // Mensagem pronta para o WhatsApp
-  var campo=document.getElementById('dia');
-  var h=new Date();
-  campo.min=h.getFullYear()+'-'+('0'+(h.getMonth()+1)).slice(-2)+'-'+('0'+h.getDate()).slice(-2);
-  campo.addEventListener('input',function(){
-    var segunda=campo.value&&new Date(campo.value+'T12:00').getDay()===1;
-    campo.setCustomValidity(segunda?'Na segunda-feira a casa não abre. Escolha outro dia.':'');
-    if(segunda) campo.reportValidity();
-  });
-  document.getElementById('pedido').addEventListener('submit',function(e){
-    e.preventDefault();
-    var f=e.target;
-    var msg='Oi! Vim pelo site. Quero combinar '+f.ocasiao.value+' no '+f.turno.value;
-    if(campo.value) msg+=' do dia '+campo.value.split('-').reverse().join('/');
-    var n=document.getElementById('pessoas').value;
-    if(n) msg+=', para '+n+' pessoas';
-    window.open('https://wa.me/554733470054?text='+encodeURIComponent(msg+'.'),'_blank','noopener');
-  });
-})();
-</script>
+<div class="barra"><a class="btn brasa" href="#unidades"><svg aria-hidden="true"><use href="#rota"/></svg>Unidades</a><a class="btn vazado" href="#turma"><svg aria-hidden="true"><use href="#zap"/></svg>Grupos</a></div>
+<script src="app.js?v=2"></script>
 </body>
 </html>
