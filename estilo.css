@@ -75,49 +75,55 @@ header .btn{min-height:44px;padding:8px 18px;font-size:15px;white-space:nowrap}
 .avalia{margin-top:8px;padding-left:23px;font-size:15px;color:#c9c2bb}
 .avalia b{color:var(--brasa)}
 
-/* capa da rede: a pizza cortada em quatro (motor em fatias.js).
-   Os valores padrão das variáveis são a cena final, que aparece parada sem o motor. */
-.rede{--topo:77px;--barra:0px;--d:min(600px,44vw,max(220px,100vh - var(--topo) - 110px));position:relative;background:var(--carvao);color:#fff}
-@supports (height:1svh){.rede{--d:min(600px,44vw,max(220px,100svh - var(--topo) - 110px))}}
+/* capa da rede: a casa com quatro janelas (motor em casa.js).
+   Os valores padrão das variáveis são a cena final, que aparece parada sem o motor.
+   O desenho tem o tamanho de quando a câmera está perto e é reduzido para a vista geral: assim nada perde nitidez. */
+.rede{--topo:77px;--barra:0px;--zoom:2.7;--tela:100vh;--d:min(620px,46vw,max(220px,var(--tela) - var(--topo) - 70px));position:relative;background:var(--carvao);color:#fff}
+@supports (height:1svh){.rede{--tela:100svh}}
 @supports (overflow:clip){.rede{overflow:clip}}
-.palco{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(36px,5vw,84px);align-items:center;width:min(1180px,100% - 40px);margin-inline:auto;padding:70px 0}
-.mesa{position:relative;width:var(--d);height:var(--d);margin:calc(var(--d)*.05);animation:pousa 1.1s var(--chega) backwards}
-.mesa::before{content:"";position:absolute;inset:-32%;border-radius:50%;background:radial-gradient(closest-side,rgba(240,138,60,.26),rgba(240,138,60,0));animation:forno 9s ease-in-out -3s infinite alternate}
-.pizza{position:absolute;inset:0;transform:rotate(calc(var(--giro,0)*1deg));will-change:transform}
-.inteira{position:absolute;inset:0;width:100%;height:100%;opacity:var(--inteira,0)}
-.fatia{position:absolute;width:50%;height:50%;border-radius:var(--raio);pointer-events:none;will-change:transform;
-  transform:translate(calc(var(--sx)*(var(--gx,1)*2% + var(--e,0)*9%)),calc(var(--sy)*(var(--gy,1)*2% + var(--e,0)*9%))) scale(calc(1 + var(--e,0)*.06))}
-.fatia.ativa{z-index:1}
-.f0{--sx:-1;--sy:-1;--ax:1;--ay:1;--raio:100% 0 0 0;--fundo:0 0;left:0;top:0}
-.f1{--sx:1;--sy:-1;--ax:1;--ay:-1;--raio:0 100% 0 0;--fundo:100% 0;left:50%;top:0}
-.f2{--sx:1;--sy:1;--ax:1;--ay:1;--raio:0 0 100% 0;--fundo:100% 100%;left:50%;top:50%}
-.f3{--sx:-1;--sy:1;--ax:1;--ay:-1;--raio:0 0 0 100%;--fundo:0 100%;left:0;top:50%}
-.vira{position:absolute;inset:0;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;transform:perspective(1400px) rotate3d(var(--ax),var(--ay),0,calc(var(--f,1)*180deg));transition:translate .35s var(--chega)}
-.frente,.verso{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
-.frente{background:url(img/pizza-inteira.webp) var(--fundo)/200% 200% no-repeat}
-.verso{border-radius:var(--raio);background:var(--carvao-2);transform:rotate3d(var(--ax),var(--ay),0,180deg)}
-.verso img{width:100%;height:100%;object-fit:cover;border-radius:var(--raio)}
-.frente::after,.verso::after{content:"";position:absolute;inset:0;border-radius:var(--raio);background:var(--carvao);opacity:var(--s,0)}
-.frente::after{border-radius:0;-webkit-mask:url(img/pizza-inteira.webp) var(--fundo)/200% 200% no-repeat;mask:url(img/pizza-inteira.webp) var(--fundo)/200% 200% no-repeat}
-.verso em{position:absolute;z-index:1;left:calc(50% - var(--sx)*4%);top:calc(50% + var(--sy)*8%);padding:6px 13px;border-radius:999px;background:rgba(14,15,17,.9);color:#fff;font:600 clamp(11px,calc(var(--d)*.026),15px)/1.3 var(--body);white-space:nowrap;opacity:var(--n,1);transform:translate(-50%,-50%);transition:background .25s,color .25s}
-.rede:not(.viva) .fatia,.fatia.aberta{pointer-events:auto}
+.palco{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(36px,5vw,84px);align-items:center;width:min(1180px,100% - 40px);margin-inline:auto;padding:40px 0}
+.vista{position:relative;width:var(--d);height:var(--d);container-type:inline-size}
+.ceu{position:absolute;inset:0;transform:translate(calc((.5 - var(--fx,.5))*22%),calc((.5 - var(--fy,.5))*22%))}
+.ceu::before{content:"";position:absolute;inset:-45% -60%;background:radial-gradient(closest-side,rgba(66,80,122,.62),rgba(66,62,92,.3) 55%,rgba(22,23,26,0))}
+.ceu i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff3df;opacity:.7;animation:pisca var(--t) ease-in-out var(--a) infinite alternate}
+.mundo{--u:calc(var(--d)*var(--zoom)/1000);position:absolute;left:50%;top:50%;width:calc(var(--d)*var(--zoom));height:calc(var(--d)*var(--zoom));will-change:transform;
+  transform:translate(-50%,-50%) scale(var(--s,calc(1/var(--zoom)))) translate(calc((.5 - var(--fx,.5))*100%),calc((.5 - var(--fy,.5))*100%))}
+.predio{position:absolute;inset:0;width:100%;height:100%;max-width:none;overflow:visible}
+.letreiro{position:absolute;left:50%;top:9.4%;width:calc(var(--u)*156);height:calc(var(--u)*156);margin:calc(var(--u)*-78);border-radius:50%}
+.letreiro::before{content:"";position:absolute;inset:-70%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,222,178,.5),rgba(255,200,140,0));animation:acende 1.7s linear .5s backwards}
+.letreiro .selo{position:relative;width:100%;height:100%;box-shadow:inset 0 0 0 calc(var(--u)*7) #0c0d0f,inset 0 0 0 calc(var(--u)*11) #fff}
+.letreiro .selo i{font-size:calc(var(--u)*45);border-bottom-width:calc(var(--u)*3)}
+.letreiro .selo b{font-size:calc(var(--u)*50)}
+.apagado{position:absolute;inset:0;border-radius:50%;background:#0c0d0f;opacity:0;animation:apaga 1.7s linear .5s backwards}
+.janela{position:absolute;width:27%;height:24.5%;text-decoration:none;pointer-events:none}
+.j0,.j3{left:16.5%}
+.j1,.j2{left:56.5%}
+.j0,.j1{top:28.5%}
+.j2,.j3{top:61.5%}
+.luz{position:absolute;inset:-34% -30%;background:radial-gradient(closest-side,rgba(255,186,110,.75),rgba(255,170,90,0));opacity:calc(.25 + var(--a,1)*.6)}
+.vidro{position:absolute;inset:0;overflow:hidden;background:#ffc27a;box-shadow:0 0 0 calc(var(--u)*7) #101114,0 0 0 calc(var(--u)*9) #4a4e57}
+.vidro img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.16 - var(--a,1)*.16))}
+/* luz quente que vaza pela fresta e some quando a janela abre */
+.vidro::after{content:"";position:absolute;inset:0;background:#ffc27a;opacity:calc(1 - var(--a,1)*1.6);box-shadow:inset 0 0 40px rgba(0,0,0,.4);transition:background .3s}
+.folha{position:absolute;top:0;width:49.6%;height:100%;border:calc(var(--u)*6) solid #7d4325;background:repeating-linear-gradient(#a65c34 0,#8a4828 calc(var(--u)*9),#3a1c10 calc(var(--u)*9.5),#3a1c10 calc(var(--u)*13));box-shadow:0 0 0 calc(var(--u)*1) #2b150c}
+.folha::after{content:"";position:absolute;inset:calc(var(--u)*-6);background:#120b08;opacity:calc(var(--a,1)*.45)}
+.folha.e{left:0;transform-origin:0 50%;transform:perspective(calc(var(--u)*900)) rotateY(calc(var(--a,1)*-102deg))}
+.folha.d{right:0;transform-origin:100% 50%;transform:perspective(calc(var(--u)*900)) rotateY(calc(var(--a,1)*102deg))}
+.janela em{position:absolute;left:50%;top:100%;padding:.34em .85em;border-radius:999px;background:#0e0f11;box-shadow:0 0 0 calc(var(--u)*2) var(--brasa);color:#fff;font:600 calc(max(11px,var(--d)*.024)*var(--zoom))/1.25 var(--body);white-space:nowrap;transform:translate(-50%,-42%) scale(var(--placa,1));transform-origin:50% 42%;transition:background .25s,color .25s}
+/* casa pequena (celular baixo): placas menores; menor ainda, elas só aparecem de perto */
+@container (max-width:235px){.janela em{padding:.3em .5em;font-size:calc(10px*var(--zoom))}}
+@container (max-width:196px){.janela em{opacity:clamp(0,(1 - var(--placa,1))*5,1)}}
+.rede:not(.viva) .janela,.janela.aberta{pointer-events:auto}
 @media (hover:hover){
-  .fatia:hover .vira{translate:calc(var(--sx)*3%) calc(var(--sy)*3%)}
-  .fatia:hover em{background:var(--brasa);color:var(--carvao)}
+  .vidro img{transition:scale .6s var(--chega)}
+  .janela:hover .vidro img{scale:1.08}
+  .janela:hover em{background:var(--brasa);color:var(--carvao)}
 }
-.risco{position:absolute;z-index:2;background:#2a1710;pointer-events:none;opacity:calc(1 - var(--gx,1))}
-.risco.v{left:calc(50% - 1px);top:2%;width:3px;height:96%;transform:scaleY(var(--rv,0));transform-origin:top}
-.risco.h{top:calc(50% - 1px);left:2%;height:3px;width:96%;opacity:calc(1 - var(--gy,1));transform:scaleX(var(--rh,0));transform-origin:left}
-.cortador{position:absolute;inset:0;pointer-events:none;opacity:var(--co,0);transform:translate(calc(var(--cx,0)*1%),calc(var(--cy,0)*1%));will-change:transform}
-.cortador svg{position:absolute;left:50%;top:50%;height:62%;max-width:none;transform:translate(-50%,-78.1%) rotate(calc(var(--ca,0)*1deg));transform-origin:50% 78.1%;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))}
-.uniao{position:absolute;left:50%;top:50%;pointer-events:none;opacity:var(--selo,1);transform:translate(-50%,-50%) scale(calc(.4 + var(--selo,1)*.6))}
-.uniao .selo{width:calc(var(--d)*.23);height:calc(var(--d)*.23);box-shadow:inset 0 0 0 calc(var(--d)*.011) #0c0d0f,inset 0 0 0 calc(var(--d)*.016) #fff,0 0 0 calc(var(--d)*.012) var(--carvao)}
-.uniao .selo i{font-size:calc(var(--d)*.066);border-bottom-width:2px}
-.uniao .selo b{font-size:calc(var(--d)*.074)}
-.farinha{position:absolute;inset:0;pointer-events:none}
-.farinha i{position:absolute;width:4px;height:4px;border-radius:50%;background:#f6e6d2;opacity:0;animation:farinha var(--t) linear var(--a) infinite}
-.falas{position:relative;display:grid;grid-template-columns:minmax(0,1fr)}
-.fala{grid-area:1/1;align-self:center;opacity:var(--op,1)}
+.falas{position:relative;display:grid;grid-template-columns:minmax(0,1fr);pointer-events:none}
+/* fundo liso atrás do texto: quando a câmera chega perto, a casa some aqui */
+.falas::before{content:"";position:absolute;inset:-100vh -100vw -100vh calc(clamp(36px,5vw,84px)*-.9);background:linear-gradient(90deg,rgba(22,23,26,0),var(--carvao) clamp(34px,4.6vw,78px));opacity:var(--fundo,0)}
+.fala{position:relative;grid-area:1/1;align-self:center;opacity:var(--op,1)}
+.fala .acoes{pointer-events:auto}
 .rede:not(.viva) .fala:not(.abre),.rede:not(.viva) .role{display:none}
 .rede .grande{font-family:var(--display);font-weight:800;line-height:1.05;letter-spacing:-.025em}
 .rede .grande,.rede h1{font-size:clamp(38px,4.8vw,64px)}
@@ -126,24 +132,24 @@ header .btn{min-height:44px;padding:8px 18px;font-size:15px;white-space:nowrap}
 .rede .lead{margin-top:22px;max-width:36ch;font-size:19px;color:#ded8d2}
 .role{display:flex;align-items:center;gap:10px;margin-top:26px;font-size:15px;font-weight:600;color:#c9c2bb}
 .role svg{width:20px;height:20px;color:var(--brasa);animation:desce 2.4s ease-in-out infinite}
-.fala .p{--kc:clamp(0,(var(--k,1) - var(--th,0))*2.2,1);opacity:var(--kc);transform:translate(calc((1 - var(--kc))*var(--dx,0px)),calc((1 - var(--kc))*var(--dy,28px)))}
+.fala .p{--kc:clamp(0,(var(--k,1) - var(--th,0))*2.2,1);opacity:var(--kc);transform-origin:0 50%;transform:translate(calc((1 - var(--kc))*var(--dx,0px)),calc((1 - var(--kc))*var(--dy,0px))) scale(calc(1 + (1 - var(--kc))*var(--ds,0)))}
 .abre .p{animation:sobe .9s var(--chega) calc(var(--th,0)*1s + .15s) backwards}
-/* cada texto entra no mesmo sentido do que acontece na pizza */
-.corte .p{--dx:70px;--dy:0px}
-.corte .cursiva{--dx:-70px}
-.casa0 .p{--dx:36px;--dy:36px}
-.casa1 .p{--dx:-36px;--dy:36px}
-.casa2 .p{--dx:-36px;--dy:-36px}
-.casa3 .p{--dx:36px;--dy:-36px}
-/* altura da rolagem: uma tela mais os sete atos (um por fala) */
-.rede.viva{height:calc(100vh + 7*110vh);height:calc(100svh + 7*110svh)}
-.viva .palco{position:sticky;top:var(--topo);height:calc(100vh - var(--topo) - var(--barra));height:calc(100svh - var(--topo) - var(--barra));padding:0}
+/* cada texto entra no mesmo sentido em que a câmera anda */
+.casa0 .p{--ds:-.14}
+.casa1 .p{--dx:64px}
+.casa2 .p{--dy:48px}
+.casa3 .p{--dx:-48px}
+.fim .p{--ds:.12}
+/* altura da rolagem: uma tela mais os seis atos (um por fala) */
+.rede.viva{--fundo:1;height:calc(var(--tela) + 6*1.1*var(--tela))}
+.viva .palco{position:sticky;top:var(--topo);height:calc(var(--tela) - var(--topo) - var(--barra));padding:0}
 .parada *,.parada *::before{animation-play-state:paused!important}
-@keyframes pousa{from{opacity:0;transform:rotate(-40deg) scale(.86)}}
 @keyframes sobe{from{opacity:0;transform:translateY(28px)}}
-@keyframes forno{from{opacity:.55;transform:scale(.94)}to{opacity:1;transform:scale(1.04)}}
 @keyframes desce{50%{transform:translateY(6px)}}
-@keyframes farinha{0%{opacity:0;transform:translate(0,0)}20%,70%{opacity:.4}100%{opacity:0;transform:translate(34px,-150px)}}
+@keyframes pisca{from{opacity:.15}}
+/* o letreiro falha uma vez e acende, ao abrir o site */
+@keyframes acende{0%,12%,24%,34%{opacity:0}16%,20%{opacity:.8}40%{opacity:1}48%,54%{opacity:.25}64%,100%{opacity:1}}
+@keyframes apaga{0%,12%,24%,34%{opacity:.82}16%,20%{opacity:.2}40%{opacity:0}48%,54%{opacity:.6}64%,100%{opacity:0}}
 
 /* entradas no resto do site (app.js liga e depois tira as classes) */
 .anima .surge{opacity:0;transform:translateY(30px)}
@@ -260,21 +266,17 @@ footer .previa{margin-top:34px;padding-top:20px;border-top:1px solid #2e3036;fon
 @media (max-width:960px){
   header .btn{display:none}
   /* tudo mede pela altura menor da tela (svh), que não muda quando a barra do navegador some */
-  .rede{--barra:69px;--tela:100vh}
-  @supports (height:1svh){.rede{--tela:100svh}}
-  .rede{--d:min(80vw,430px,max(130px,(var(--tela) - var(--topo) - var(--barra) - min(240px,var(--tela)*.365))/1.14))}
-  .palco{grid-template-columns:minmax(0,1fr);gap:clamp(8px,var(--tela)*.02,20px);align-content:center;padding:34px 0 44px}
-  .mesa{margin:calc(var(--d)*.07) auto}
-  .verso em{left:6%;padding:5px 10px;font-size:12px;transform:translateY(-50%)}
-  .f0 em,.f3 em{left:auto;right:6%}
+  .rede{--barra:69px;--zoom:3.2;--d:min(88vw,470px,max(130px,var(--tela) - var(--topo) - var(--barra) - min(252px,var(--tela)*.385)))}
+  .palco{grid-template-columns:minmax(0,1fr);gap:clamp(8px,var(--tela)*.02,20px);align-content:center;padding:24px 0 44px}
+  .vista{margin-inline:auto}
+  .falas::before{inset:-14px -100vw -100vh;background:linear-gradient(rgba(22,23,26,0),var(--carvao) 14px)}
   .rede .grande,.rede h1{font-size:clamp(28px,min(10vw,var(--tela)*.056),52px)}
   .rede .lead{margin-top:clamp(6px,var(--tela)*.015,12px);font-size:clamp(15px,var(--tela)*.026,17px);line-height:1.5}
   .rede .acoes,.rede .role{margin-top:clamp(8px,var(--tela)*.019,16px)}
   .rede .btn{min-height:clamp(44px,var(--tela)*.078,52px);padding-block:8px}
   .fala{align-self:start}
-  .farinha{bottom:50%}
   .viva .abre .acoes{display:none}
-  .rede.viva{height:calc(100vh + 7*85vh);height:calc(100svh + 7*85svh)}
+  .rede.viva{height:calc(var(--tela) + 6*.85*var(--tela))}
   .capa{grid-template-columns:1fr;padding-left:0}
   .capa .texto{padding:40px 20px 46px}
   .capa figure{min-height:0;order:-1;aspect-ratio:4/3}
@@ -290,7 +292,7 @@ footer .previa{margin-top:34px;padding-top:20px;border-top:1px solid #2e3036;fon
   body{padding-bottom:76px}
 }
 @media (min-width:600px) and (max-width:960px) and (max-height:560px){
-  /* celular deitado: capa parada, com a pizza ao lado do texto */
+  /* celular deitado: capa parada, com a casa ao lado do texto */
   .rede:not(.viva){--d:min(34vw,260px)}
   .rede:not(.viva) .palco{grid-template-columns:auto minmax(0,1fr);gap:32px}
   .rede:not(.viva) .fala{align-self:center}

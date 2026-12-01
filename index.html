@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=Yellowtail&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=4">
+<link rel="stylesheet" href="estilo.css?v=5">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -37,40 +37,49 @@
 <main id="conteudo">
 <section class="rede" id="rede">
   <div class="palco">
-    <div class="farinha" aria-hidden="true"><i style="left:6%;top:78%;--t:19s;--a:-3s"></i><i style="left:17%;top:30%;--t:23s;--a:-11s"></i><i style="left:31%;top:88%;--t:21s;--a:-16s"></i><i style="left:44%;top:52%;--t:26s;--a:-7s"></i><i style="left:50%;top:14%;--t:20s;--a:-13s"></i><i style="left:62%;top:99%;--t:24s;--a:-2s"></i><i style="left:80%;top:20%;--t:22s;--a:-18s"></i><i style="left:99%;top:64%;--t:27s;--a:-9s"></i><i style="left:101%;top:34%;--t:21s;--a:-5s"></i></div>
-    <div class="mesa">
-      <div class="pizza">
-        <img class="inteira" src="img/pizza-inteira.webp" width="1200" height="1200" fetchpriority="high" alt="">
-        <a class="fatia f0" href="picarras.html" tabindex="-1" aria-hidden="true"><span class="vira"><span class="frente"></span><span class="verso"><img src="img/fatia-picarras.jpg" width="800" height="800" alt=""><em>Piçarras</em></span></span></a>
-        <a class="fatia f1" href="navegantes.html" tabindex="-1" aria-hidden="true"><span class="vira"><span class="frente"></span><span class="verso"><img src="img/fatia-navegantes.jpg" width="800" height="800" alt=""><em>Navegantes</em></span></span></a>
-        <a class="fatia f2" href="supermercado.html" tabindex="-1" aria-hidden="true"><span class="vira"><span class="frente"></span><span class="verso"><img src="img/fatia-supermercado.jpg" width="800" height="800" alt=""><em>Supermercado</em></span></span></a>
-        <a class="fatia f3" href="food-express.html" tabindex="-1" aria-hidden="true"><span class="vira"><span class="frente"></span><span class="verso"><img src="img/fatia-food-express.jpg" width="800" height="800" alt=""><em>Food Express</em></span></span></a>
-        <span class="risco v"></span><span class="risco h"></span>
-      </div>
-      <div class="cortador" aria-hidden="true"><svg viewBox="0 0 90 320">
+    <div class="vista">
+      <div class="ceu" aria-hidden="true"><i style="left:-22%;top:34%;--t:5s;--a:-1s"></i><i style="left:-12%;top:8%;--t:7s;--a:-4s"></i><i style="left:4%;top:22%;--t:6s;--a:-2s"></i><i style="left:13%;top:4%;--t:8s;--a:-5s"></i><i style="left:27%;top:13%;--t:5s;--a:-3s"></i><i style="left:70%;top:9%;--t:7s;--a:-1s"></i><i style="left:80%;top:0%;--t:6s;--a:-4s"></i><i style="left:91%;top:17%;--t:8s;--a:-2s"></i><i style="left:104%;top:6%;--t:5s;--a:-0s"></i><i style="left:112%;top:31%;--t:7s;--a:-3s"></i></div>
+      <div class="mundo">
+      <svg class="predio" viewBox="0 0 1000 1000" aria-hidden="true">
         <defs>
-          <linearGradient id="aco" x2="1" y2=".35"><stop stop-color="#7d858e"/><stop offset=".42" stop-color="#fbfcfd"/><stop offset=".6" stop-color="#c3c9cf"/><stop offset="1" stop-color="#6d757e"/></linearGradient>
-          <linearGradient id="cabo" x2="1" y2="0"><stop stop-color="#6b3018"/><stop offset=".4" stop-color="#d98350"/><stop offset="1" stop-color="#5c2813"/></linearGradient>
+          <linearGradient id="parede" x2="0" y2="1"><stop stop-color="#363a43"/><stop offset="1" stop-color="#262930"/></linearGradient>
+          <pattern id="pedra" width="120" height="60" patternUnits="userSpaceOnUse"><path d="M0 .5h120M0 30.500h120M30.500 0v30M90.500 30v30" stroke="#15171b" stroke-opacity=".7" stroke-width="2" fill="none"/><path d="M33 4h82v22h-82z" fill="#fff" fill-opacity=".025"/></pattern>
+          <linearGradient id="cobre" x2="0" y2="1"><stop stop-color="#c8703f"/><stop offset="1" stop-color="#8f4526"/></linearGradient>
+          <linearGradient id="foco" x2="0" y2="1"><stop stop-color="#ffc98a" stop-opacity=".5"/><stop offset="1" stop-color="#ffb366" stop-opacity="0"/></linearGradient>
+          <linearGradient id="porta" x2="0" y2="1"><stop stop-color="#ffdca8"/><stop offset="1" stop-color="#e98f45"/></linearGradient>
+          <linearGradient id="faixa" x2="0" y2="1"><stop stop-color="#ffc27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffc27a" stop-opacity="0"/></linearGradient>
+          <radialGradient id="chao"><stop stop-color="#6b452c" stop-opacity=".85"/><stop offset=".55" stop-color="#3a2a22" stop-opacity=".5"/><stop offset="1" stop-color="#16171a" stop-opacity="0"/></radialGradient>
+          <linearGradient id="calcada"><stop stop-color="#565a63" stop-opacity="0"/><stop offset=".2" stop-color="#565a63"/><stop offset=".8" stop-color="#565a63"/><stop offset="1" stop-color="#565a63" stop-opacity="0"/></linearGradient>
         </defs>
-        <ellipse cx="45" cy="250" rx="27" ry="66" fill="url(#aco)"/>
-        <ellipse cx="45" cy="250" rx="22" ry="57" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.5"/>
-        <path d="M39 148h12l3 22v82a9 9 0 0 1-18 0v-82z" fill="url(#aco)" stroke="#5f666e"/>
-        <circle cx="45" cy="250" r="7" fill="#b4603a" stroke="#4d2413"/>
-        <rect x="34" y="136" width="22" height="18" rx="4" fill="url(#aco)" stroke="#5f666e"/>
-        <path d="M45 4c10 0 13 8 12 20l-2 48c0 12 5 20 5 36 0 18-4 30-15 30s-15-12-15-30c0-16 5-24 5-36l-2-48C32 12 35 4 45 4z" fill="url(#cabo)"/>
-      </svg></div>
-      <div class="uniao"><span class="selo" aria-hidden="true"><i>top</i><b>haus</b></span></div>
+        <ellipse cx="500" cy="925" rx="640" ry="72" fill="url(#chao)"/>
+        <g transform="translate(40 470) scale(1)"><path d="M-6 0C2 120 4 240-12 435h26C22 240 14 120 8 0z" fill="#2a2622"/><g fill="#2d4538"><path d="M0 0C28-30 78-34 112 4C78-12 34-12 0 0z" transform="rotate(-168)"/><path d="M0 0C28-30 78-34 112 4C78-12 34-12 0 0z" transform="rotate(-138)"/><path d="M0 0C28-30 78-34 112 4C78-12 34-12 0 0z" transform="rotate(-104)"/><path d="M0 0C28-30 78-34 112 4C78-12 34-12 0 0z" transform="rotate(-70)"/><path d="M0 0C28-30 78-34 112 4C78-12 34-12 0 0z" transform="rotate(-36)"/><path d="M0 0C28-30 78-34 112 4C78-12 34-12 0 0z" transform="rotate(-6)"/><path d="M0 0C28-30 78-34 112 4C78-12 34-12 0 0z" transform="rotate(22)"/><path d="M0 0C28-30 78-34 112 4C78-12 34-12 0 0z" transform="rotate(158)"/></g></g><g transform="translate(962 560) scale(0.86)"><path d="M-6 0C2 120 4 240-12 401h26C22 240 14 120 8 0z" fill="#2a2622"/><g fill="#2d4538"><path d="M0 0C28-30 78-34 112 4C78-12 34-12 0 0z" transform="rotate(-168)"/><path d="M0 0C28-30 78-34 112 4C78-12 34-12 0 0z" transform="rotate(-138)"/><path d="M0 0C28-30 78-34 112 4C78-12 34-12 0 0z" transform="rotate(-104)"/><path d="M0 0C28-30 78-34 112 4C78-12 34-12 0 0z" transform="rotate(-70)"/><path d="M0 0C28-30 78-34 112 4C78-12 34-12 0 0z" transform="rotate(-36)"/><path d="M0 0C28-30 78-34 112 4C78-12 34-12 0 0z" transform="rotate(-6)"/><path d="M0 0C28-30 78-34 112 4C78-12 34-12 0 0z" transform="rotate(22)"/><path d="M0 0C28-30 78-34 112 4C78-12 34-12 0 0z" transform="rotate(158)"/></g></g>
+        <path d="M110 220h780v690h-780z" fill="url(#parede)"/><path d="M110 220h780v690h-780z" fill="url(#pedra)"/>
+        <path d="M292 246h16l92 235h-200z" fill="url(#foco)"/><rect x="288" y="241" width="24" height="7" rx="3" fill="#ffd9a3"/><path d="M292 580h16l92 235h-200z" fill="url(#foco)"/><rect x="288" y="575" width="24" height="7" rx="3" fill="#ffd9a3"/><path d="M692 246h16l92 235h-200z" fill="url(#foco)"/><rect x="688" y="241" width="24" height="7" rx="3" fill="#ffd9a3"/><path d="M692 580h16l92 235h-200z" fill="url(#foco)"/><rect x="688" y="575" width="24" height="7" rx="3" fill="#ffd9a3"/>
+        <path d="M372 18h256v200h-256z" fill="url(#cobre)"/><path d="M372 18h256v7h-256z" fill="#e39a6b"/>
+        <path d="M84 170h832v62h-832z" fill="url(#cobre)"/><path d="M84 170h832v6h-832z" fill="#e39a6b"/>
+        <path d="M110 232h780v26h-780z" fill="url(#faixa)"/><path d="M96 232h808v4h-808z" fill="#ffd9a3"/>
+        <path d="M110 552h780v20h-780z" fill="url(#cobre)"/><path d="M110 552h780v4h-780z" fill="#d98350"/><path d="M110 572h780v22h-780z" fill="url(#faixa)"/>
+        <path d="M478 372h44l34-120h-112zM478 428h44l34 112h-112z" fill="#ffc98a" fill-opacity=".13"/><rect x="486" y="370" width="28" height="60" rx="6" fill="url(#cobre)"/>
+        <path d="M436 690h128v12h-128z" fill="url(#cobre)"/><path d="M448 702h104v208h-104z" fill="#121316"/>
+        <path d="M456 710h42v200h-42zM502 710h42v200h-42z" fill="url(#porta)"/><path d="M456 800h42v5h-42zM502 800h42v5h-42z" fill="#121316" fill-opacity=".35"/>
+        <path d="M489 788h4v44h-4zM507 788h4v44h-4z" fill="#7a3a1d"/>
+        <path d="M448 918h104l70 58h-244z" fill="#ffb366" fill-opacity=".16"/>
+        <circle cx="179" cy="886.0" r="17" fill="#24382c"/><circle cx="211" cy="884.3" r="22" fill="#2f4a39"/><circle cx="249" cy="885.7" r="18" fill="#263c2f"/><circle cx="285" cy="883.6" r="24" fill="#33503e"/><circle cx="325" cy="885.4" r="19" fill="#28402f"/><circle cx="361" cy="884.0" r="23" fill="#304b3a"/><circle cx="397" cy="885.7" r="18" fill="#263c2f"/><circle cx="423" cy="886.8" r="15" fill="#2f4a39"/><rect x="161" y="888" width="278" height="22" rx="3" fill="#3c3f46"/><rect x="161" y="888" width="278" height="4" fill="#565a63"/><circle cx="579" cy="886.0" r="17" fill="#24382c"/><circle cx="611" cy="884.3" r="22" fill="#2f4a39"/><circle cx="649" cy="885.7" r="18" fill="#263c2f"/><circle cx="685" cy="883.6" r="24" fill="#33503e"/><circle cx="725" cy="885.4" r="19" fill="#28402f"/><circle cx="761" cy="884.0" r="23" fill="#304b3a"/><circle cx="797" cy="885.7" r="18" fill="#263c2f"/><circle cx="823" cy="886.8" r="15" fill="#2f4a39"/><rect x="561" y="888" width="278" height="22" rx="3" fill="#3c3f46"/><rect x="561" y="888" width="278" height="4" fill="#565a63"/>
+        <path d="M-160 908h1320v9h-1320z" fill="url(#calcada)"/>
+      </svg>
+      <div class="letreiro" aria-hidden="true"><span class="selo" aria-hidden="true"><i>top</i><b>haus</b></span><span class="apagado"></span></div>
+      <a class="janela j0" href="picarras.html" tabindex="-1" aria-hidden="true"><span class="luz"></span><span class="vidro"><img src="img/janela-picarras.jpg" width="800" height="800" alt=""></span><span class="folha e"></span><span class="folha d"></span><em>Piçarras</em></a>
+      <a class="janela j1" href="navegantes.html" tabindex="-1" aria-hidden="true"><span class="luz"></span><span class="vidro"><img src="img/janela-navegantes.jpg" width="800" height="800" alt=""></span><span class="folha e"></span><span class="folha d"></span><em>Navegantes</em></a>
+      <a class="janela j2" href="supermercado.html" tabindex="-1" aria-hidden="true"><span class="luz"></span><span class="vidro"><img src="img/janela-supermercado.jpg" width="800" height="800" alt=""></span><span class="folha e"></span><span class="folha d"></span><em>Supermercado</em></a>
+      <a class="janela j3" href="food-express.html" tabindex="-1" aria-hidden="true"><span class="luz"></span><span class="vidro"><img src="img/janela-food-express.jpg" width="800" height="800" alt=""></span><span class="folha e"></span><span class="folha d"></span><em>Food Express</em></a>
+      </div>
     </div>
     <div class="falas">
       <div class="fala abre">
         <h1><span class="p">Quatro casas</span> <span class="p cursiva" style="--th:.15">uma só Top Haus</span></h1>
         <p class="lead p" style="--th:.3">Rodízio de pizzas, supermercado e delivery em Balneário Piçarras e Navegantes.</p>
         <div class="acoes p" style="--th:.45"><a class="btn brasa" href="#unidades"><svg aria-hidden="true"><use href="#rota"/></svg>Escolher unidade</a></div>
-        <p class="role p" style="--th:.5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Role para cortar a pizza</p>
-      </div>
-      <div class="fala corte">
-        <p class="grande"><span class="p">Uma pizza,</span> <span class="p cursiva" style="--th:.15">quatro fatias</span></p>
-        <p class="lead p" style="--th:.3">Cada fatia é uma casa da rede.</p>
+        <p class="role p" style="--th:.5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Role para abrir as janelas</p>
       </div>
       <div class="fala casa0">
         <p class="grande"><span class="p">Piçarras</span> <span class="p cursiva" style="--th:.15">pizzaria e restaurante</span></p>
@@ -93,14 +102,14 @@
         <div class="acoes p" style="--th:.45"><a class="btn vazado" href="food-express.html" aria-label="Ver unidade Food Express">Ver unidade</a></div>
       </div>
       <div class="fala fim">
-        <p class="grande"><span class="p">Qual é a sua</span> <span class="p cursiva" style="--th:.15">fatia?</span></p>
-        <p class="lead p" style="--th:.35">Escolha uma foto para ver endereço, telefone e horário.</p>
+        <p class="grande"><span class="p">Qual é a sua</span> <span class="p cursiva" style="--th:.15">Top Haus?</span></p>
+        <p class="lead p" style="--th:.35">Escolha uma janela para ver endereço, telefone e horário.</p>
         <div class="acoes p" style="--th:.5"><a class="btn brasa" href="#unidades"><svg aria-hidden="true"><use href="#rota"/></svg>Ver as quatro casas</a></div>
       </div>
     </div>
   </div>
 </section>
-<script src="fatias.js?v=1"></script>
+<script src="casa.js?v=1"></script>
 
 <section class="bloco" id="unidades">
   <div class="wrap">
