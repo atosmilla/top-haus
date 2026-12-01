@@ -25,6 +25,29 @@
     el.classList.toggle('aberto',aberto);
   });
 
+  // Entradas suaves: cada bloco aparece quando chega na tela, um depois do outro
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var olho=new IntersectionObserver(function(lista){
+      lista.forEach(function(e){
+        if(!e.isIntersecting) return;
+        olho.unobserve(e.target);
+        e.target.classList.add('in');
+        // terminada a entrada, as classes saem para não atrasar os efeitos do mouse
+        setTimeout(function(){e.target.classList.remove('surge','in')},2000);
+      });
+    },{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.cidade,.unidade,.bloco h2,.bloco .sub,.vitrine figure,.turno,.lado img,.lista li,form,.mapa,.dados>div,.outras li').forEach(function(el){
+      var irmaos=[].filter.call(el.parentNode.children,function(x){return x.tagName===el.tagName});
+      el.style.setProperty('--i',Math.min(irmaos.indexOf(el),4));
+      el.classList.add('surge');
+      olho.observe(el);
+    });
+    document.documentElement.classList.add('anima');
+  }
+  document.addEventListener('visibilitychange',function(){
+    document.body.classList.toggle('parada',document.hidden);
+  });
+
   // Mensagem pronta para o WhatsApp da unidade escolhida
   var f=document.getElementById('pedido');
   if(!f) return;

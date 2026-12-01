@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=Yellowtail&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=3">
+<link rel="stylesheet" href="estilo.css?v=4">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -35,14 +35,73 @@
 </header>
 
 <main id="conteudo">
-<section class="capa">
-  <div class="texto">
-    <h1>Quatro casas <span>uma só Top Haus</span></h1>
-    <p class="lead">Rodízio de pizzas, supermercado e delivery em Balneário Piçarras e Navegantes.</p>
-    <div class="acoes"><a class="btn brasa" href="#unidades"><svg aria-hidden="true"><use href="#rota"/></svg>Escolher unidade</a></div>
+<section class="rede" id="rede">
+  <div class="palco">
+    <div class="farinha" aria-hidden="true"><i style="left:6%;top:78%;--t:19s;--a:-3s"></i><i style="left:17%;top:30%;--t:23s;--a:-11s"></i><i style="left:31%;top:88%;--t:21s;--a:-16s"></i><i style="left:44%;top:52%;--t:26s;--a:-7s"></i><i style="left:50%;top:14%;--t:20s;--a:-13s"></i><i style="left:62%;top:99%;--t:24s;--a:-2s"></i><i style="left:80%;top:20%;--t:22s;--a:-18s"></i><i style="left:99%;top:64%;--t:27s;--a:-9s"></i><i style="left:101%;top:34%;--t:21s;--a:-5s"></i></div>
+    <div class="mesa">
+      <div class="pizza">
+        <img class="inteira" src="img/pizza-inteira.webp" width="1200" height="1200" fetchpriority="high" alt="">
+        <a class="fatia f0" href="picarras.html" tabindex="-1" aria-hidden="true"><span class="vira"><span class="frente"></span><span class="verso"><img src="img/fatia-picarras.jpg" width="800" height="800" alt=""><em>Piçarras</em></span></span></a>
+        <a class="fatia f1" href="navegantes.html" tabindex="-1" aria-hidden="true"><span class="vira"><span class="frente"></span><span class="verso"><img src="img/fatia-navegantes.jpg" width="800" height="800" alt=""><em>Navegantes</em></span></span></a>
+        <a class="fatia f2" href="supermercado.html" tabindex="-1" aria-hidden="true"><span class="vira"><span class="frente"></span><span class="verso"><img src="img/fatia-supermercado.jpg" width="800" height="800" alt=""><em>Supermercado</em></span></span></a>
+        <a class="fatia f3" href="food-express.html" tabindex="-1" aria-hidden="true"><span class="vira"><span class="frente"></span><span class="verso"><img src="img/fatia-food-express.jpg" width="800" height="800" alt=""><em>Food Express</em></span></span></a>
+        <span class="risco v"></span><span class="risco h"></span>
+      </div>
+      <div class="cortador" aria-hidden="true"><svg viewBox="0 0 90 320">
+        <defs>
+          <linearGradient id="aco" x2="1" y2=".35"><stop stop-color="#7d858e"/><stop offset=".42" stop-color="#fbfcfd"/><stop offset=".6" stop-color="#c3c9cf"/><stop offset="1" stop-color="#6d757e"/></linearGradient>
+          <linearGradient id="cabo" x2="1" y2="0"><stop stop-color="#6b3018"/><stop offset=".4" stop-color="#d98350"/><stop offset="1" stop-color="#5c2813"/></linearGradient>
+        </defs>
+        <ellipse cx="45" cy="250" rx="27" ry="66" fill="url(#aco)"/>
+        <ellipse cx="45" cy="250" rx="22" ry="57" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.5"/>
+        <path d="M39 148h12l3 22v82a9 9 0 0 1-18 0v-82z" fill="url(#aco)" stroke="#5f666e"/>
+        <circle cx="45" cy="250" r="7" fill="#b4603a" stroke="#4d2413"/>
+        <rect x="34" y="136" width="22" height="18" rx="4" fill="url(#aco)" stroke="#5f666e"/>
+        <path d="M45 4c10 0 13 8 12 20l-2 48c0 12 5 20 5 36 0 18-4 30-15 30s-15-12-15-30c0-16 5-24 5-36l-2-48C32 12 35 4 45 4z" fill="url(#cabo)"/>
+      </svg></div>
+      <div class="uniao"><span class="selo" aria-hidden="true"><i>top</i><b>haus</b></span></div>
+    </div>
+    <div class="falas">
+      <div class="fala abre">
+        <h1><span class="p">Quatro casas</span> <span class="p cursiva" style="--th:.15">uma só Top Haus</span></h1>
+        <p class="lead p" style="--th:.3">Rodízio de pizzas, supermercado e delivery em Balneário Piçarras e Navegantes.</p>
+        <div class="acoes p" style="--th:.45"><a class="btn brasa" href="#unidades"><svg aria-hidden="true"><use href="#rota"/></svg>Escolher unidade</a></div>
+        <p class="role p" style="--th:.5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Role para cortar a pizza</p>
+      </div>
+      <div class="fala corte">
+        <p class="grande"><span class="p">Uma pizza,</span> <span class="p cursiva" style="--th:.15">quatro fatias</span></p>
+        <p class="lead p" style="--th:.3">Cada fatia é uma casa da rede.</p>
+      </div>
+      <div class="fala casa0">
+        <p class="grande"><span class="p">Piçarras</span> <span class="p cursiva" style="--th:.15">pizzaria e restaurante</span></p>
+        <p class="lead p" style="--th:.3">Rodízio de pizzas, massas, chopes e sorvetes no Centro.</p>
+        <div class="acoes p" style="--th:.45"><a class="btn vazado" href="picarras.html" aria-label="Ver unidade Piçarras">Ver unidade</a></div>
+      </div>
+      <div class="fala casa1">
+        <p class="grande"><span class="p">Navegantes</span> <span class="p cursiva" style="--th:.15">restaurante e pizzaria</span></p>
+        <p class="lead p" style="--th:.3">Rodízio, buffet, sushi e massas no Gravatá.</p>
+        <div class="acoes p" style="--th:.45"><a class="btn vazado" href="navegantes.html" aria-label="Ver unidade Navegantes">Ver unidade</a></div>
+      </div>
+      <div class="fala casa2">
+        <p class="grande"><span class="p">Supermercado</span> <span class="p cursiva" style="--th:.15">em Navegantes</span></p>
+        <p class="lead p" style="--th:.3">Hortifruti, padaria e açougue, todos os dias.</p>
+        <div class="acoes p" style="--th:.45"><a class="btn vazado" href="supermercado.html" aria-label="Ver unidade Supermercado">Ver unidade</a></div>
+      </div>
+      <div class="fala casa3">
+        <p class="grande"><span class="p">Food Express</span> <span class="p cursiva" style="--th:.15">delivery de pizza</span></p>
+        <p class="lead p" style="--th:.3">Pizza para pedir em casa, retirar ou comer no local.</p>
+        <div class="acoes p" style="--th:.45"><a class="btn vazado" href="food-express.html" aria-label="Ver unidade Food Express">Ver unidade</a></div>
+      </div>
+      <div class="fala fim">
+        <p class="grande"><span class="p">Qual é a sua</span> <span class="p cursiva" style="--th:.15">fatia?</span></p>
+        <p class="lead p" style="--th:.35">Escolha uma foto para ver endereço, telefone e horário.</p>
+        <div class="acoes p" style="--th:.5"><a class="btn brasa" href="#unidades"><svg aria-hidden="true"><use href="#rota"/></svg>Ver as quatro casas</a></div>
+      </div>
+    </div>
   </div>
-  <figure><img src="img/pizza-doce.jpg" fetchpriority="high" style="object-position:60% 62%" alt="Pizza doce de chocolate com morangos fatiados e borda tostada"></figure>
 </section>
+<script src="fatias.js?v=1"></script>
+
 <section class="bloco" id="unidades">
   <div class="wrap">
     <h2>Qual Top Haus você procura?</h2>
@@ -135,6 +194,6 @@
 </footer>
 
 <div class="barra"><a class="btn brasa" href="#unidades"><svg aria-hidden="true"><use href="#rota"/></svg>Unidades</a><a class="btn vazado" href="#turma"><svg aria-hidden="true"><use href="#zap"/></svg>Grupos</a></div>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
